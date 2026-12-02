@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Reveal from "@/components/ui/Reveal";
+import SectionHead from "@/components/ui/SectionHead";
 import { toast } from "@/components/ui/Toast";
-import Veil from "@/components/ui/Veil";
 import {
   ArrowUpRight,
   CopyIcon,
@@ -48,7 +48,9 @@ function validate(values: FormValues) {
 
 export default function Contact() {
   const [values, setValues] = useState<FormValues>(initialValues);
-  const [errors, setErrors] = useState<Partial<Record<keyof FormValues, string>>>({});
+  const [errors, setErrors] = useState<
+    Partial<Record<keyof FormValues, string>>
+  >({});
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const time = useLocalTime(profile.timeZone);
 
@@ -92,165 +94,177 @@ export default function Contact() {
   };
 
   const fieldClass =
-    "w-full border-b border-cream/35 bg-transparent py-3 text-cream placeholder:text-cream/35 transition-colors duration-300 focus:border-peach";
+    "w-full border-b border-cream/25 bg-transparent py-3 text-[15px] text-cream placeholder:text-cream/30 transition-colors duration-300 focus:border-peach focus:outline-none";
 
   return (
     <section
       id="contact"
-      className="relative border-t border-cream/10 px-6 py-24 md:px-10 md:py-32"
+      className="relative border-t border-cream/15 px-6 py-20 md:px-10 md:py-28"
     >
-      <div className="mx-auto max-w-[1440px]">
-        <Reveal>
-          <p className="label text-peach">05 · Get in touch</p>
-        </Reveal>
+      <div className="mx-auto max-w-[1080px]">
+        <SectionHead
+          num="04"
+          crumb="Contact"
+          title="Correspondence."
+          note="A short note is enough to start. I usually reply within a day."
+        />
 
-        <Reveal delay={0.06}>
-          <Veil>
-            <h2
-              className="display mt-6 text-cream"
-              style={{ fontSize: "clamp(46px, 9vw, 150px)" }}
-            >
-              Let&apos;s go somewhere
-              <br />
-              together.
-            </h2>
-          </Veil>
-        </Reveal>
-
-        <div className="mt-14 grid gap-12 lg:grid-cols-[1.05fr_0.95fr]">
-          {/* form */}
+        <div className="mt-12 grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+          {/* the letter */}
           <Reveal>
-            <form onSubmit={onSubmit} noValidate className="space-y-7">
-              <div>
-                <label htmlFor="contact-name" className="label text-cream/60">
-                  Your name
-                </label>
-                <input
-                  id="contact-name"
-                  name="name"
-                  type="text"
-                  autoComplete="name"
-                  placeholder="Jane Doe"
-                  value={values.name}
-                  onChange={(event) => setField("name", event.target.value)}
-                  aria-invalid={Boolean(errors.name)}
-                  aria-describedby={errors.name ? "contact-name-error" : undefined}
-                  className={fieldClass}
-                />
-                {errors.name && (
-                  <p id="contact-name-error" className="label mt-2 text-rust">
-                    {errors.name}
-                  </p>
-                )}
+            <form onSubmit={onSubmit} noValidate>
+              <div className="row border-b border-cream/15 pb-3">
+                <span className="label text-cream/45">Enquiry form</span>
+                <span className="row-fill" />
+                <span className="label text-cream/30">File 04-A</span>
               </div>
 
-              <div>
-                <label htmlFor="contact-email" className="label text-cream/60">
-                  Email
-                </label>
-                <input
-                  id="contact-email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  placeholder="you@studio.com"
-                  value={values.email}
-                  onChange={(event) => setField("email", event.target.value)}
-                  aria-invalid={Boolean(errors.email)}
-                  aria-describedby={errors.email ? "contact-email-error" : undefined}
-                  className={fieldClass}
-                />
-                {errors.email && (
-                  <p id="contact-email-error" className="label mt-2 text-rust">
-                    {errors.email}
-                  </p>
-                )}
+              <div className="mt-6 space-y-7">
+                <div>
+                  <label htmlFor="contact-name" className="label text-cream/50">
+                    Your name
+                  </label>
+                  <input
+                    id="contact-name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
+                    placeholder="Jane Doe"
+                    value={values.name}
+                    onChange={(event) => setField("name", event.target.value)}
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={
+                      errors.name ? "contact-name-error" : undefined
+                    }
+                    className={fieldClass}
+                  />
+                  {errors.name && (
+                    <p id="contact-name-error" className="label mt-2 text-rust">
+                      {errors.name}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-email"
+                    className="label text-cream/50"
+                  >
+                    Email
+                  </label>
+                  <input
+                    id="contact-email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    placeholder="you@studio.com"
+                    value={values.email}
+                    onChange={(event) => setField("email", event.target.value)}
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={
+                      errors.email ? "contact-email-error" : undefined
+                    }
+                    className={fieldClass}
+                  />
+                  {errors.email && (
+                    <p id="contact-email-error" className="label mt-2 text-rust">
+                      {errors.email}
+                    </p>
+                  )}
+                </div>
+
+                <div>
+                  <label
+                    htmlFor="contact-message"
+                    className="label text-cream/50"
+                  >
+                    What are we building?
+                  </label>
+                  <textarea
+                    id="contact-message"
+                    name="message"
+                    rows={5}
+                    placeholder="A little about the project, timeline, and budget range..."
+                    value={values.message}
+                    onChange={(event) =>
+                      setField("message", event.target.value)
+                    }
+                    aria-invalid={Boolean(errors.message)}
+                    aria-describedby={
+                      errors.message ? "contact-message-error" : undefined
+                    }
+                    className={`${fieldClass} resize-y`}
+                  />
+                  {errors.message && (
+                    <p
+                      id="contact-message-error"
+                      className="label mt-2 text-rust"
+                    >
+                      {errors.message}
+                    </p>
+                  )}
+                </div>
               </div>
 
-              <div>
-                <label htmlFor="contact-message" className="label text-cream/60">
-                  What are we building?
-                </label>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  rows={5}
-                  placeholder="A little about the project, timeline, and budget range..."
-                  value={values.message}
-                  onChange={(event) => setField("message", event.target.value)}
-                  aria-invalid={Boolean(errors.message)}
-                  aria-describedby={
-                    errors.message ? "contact-message-error" : undefined
-                  }
-                  className={`${fieldClass} resize-y`}
-                />
-                {errors.message && (
-                  <p id="contact-message-error" className="label mt-2 text-rust">
-                    {errors.message}
-                  </p>
-                )}
-              </div>
-
-              <div className="flex flex-wrap items-center gap-5">
+              <div className="mt-8 flex flex-wrap items-center gap-5">
                 <button
                   type="submit"
                   data-cursor
-                  className="group label inline-flex items-center gap-3 border border-cream bg-cream px-6 py-3.5 text-ink transition-colors duration-300 hover:bg-transparent hover:text-cream"
+                  className="group label inline-flex items-center gap-3 border border-cream bg-cream px-5 py-3 text-ink transition-colors duration-300 hover:bg-transparent hover:text-cream"
                 >
-                  Send message
-                  <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
+                  Send the note
+                  <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                 </button>
 
                 {status === "success" && (
-                  <p className="label text-lime" role="status">
+                  <p className="label text-green" role="status">
                     Your mail app should be opening. Thank you!
                   </p>
                 )}
                 {status === "error" && (
                   <p className="label text-rust" role="status">
-                    Mind fixing the fields above?
+                    Mind the fields above?
                   </p>
                 )}
               </div>
             </form>
           </Reveal>
 
-          {/* details */}
-          <Reveal delay={0.12} className="space-y-8">
-            <div className="border border-cream/20 p-6 md:p-8">
-              <div className="flex items-center justify-between gap-4">
-                <p className="label text-peach">Local time</p>
-                <p className="label flex items-center gap-2 text-cream/70">
-                  <span
-                    aria-hidden="true"
-                    className="size-1.5 animate-pulse bg-lime"
-                  />
-                  {profile.city}
-                </p>
+          {/* the register */}
+          <Reveal delay={0.1}>
+            <div className="border border-cream/15 p-6 md:p-7">
+              <div className="row border-b border-cream/15 pb-3">
+                <span className="label text-cream/45">Local time</span>
+                <span className="row-fill" />
+                <span className="label text-cream/35">{profile.city}</span>
               </div>
+
               <p
-                className="display mt-3 text-cream tabular-nums"
-                style={{ fontSize: "clamp(40px, 6vw, 64px)" }}
+                className="display mt-4 tabular-nums text-cream"
+                style={{ fontSize: "clamp(34px, 5vw, 52px)" }}
               >
                 {time || "--:--:--"}
               </p>
-              <p className="label mt-2 text-cream/50">{profile.timeZone}</p>
-              <p className="mt-4 text-sm leading-relaxed text-cream/75">
+              <p className="label mt-2 text-cream/35">{profile.timeZone}</p>
+              <p className="mt-4 text-sm leading-relaxed text-cream/70">
                 {contact.availability}
               </p>
             </div>
 
-            <ul className="divide-y divide-cream/10 border border-cream/20">
+            <ul className="mt-6 border-t border-cream/15">
               {contact.socials.map((social) => {
                 const Icon = iconMap[social.icon];
 
                 if (social.icon === "mail") {
                   return (
-                    <li key={social.label} className="flex items-center gap-4 p-4 md:p-5">
-                      <Icon className="size-5 shrink-0 text-peach" />
+                    <li
+                      key={social.label}
+                      className="flex items-center gap-4 border-b border-cream/10 py-4"
+                    >
+                      <Icon className="size-4 shrink-0 text-peach" />
                       <div className="min-w-0">
-                        <p className="label text-cream/50">{social.label}</p>
-                        <p className="truncate text-sm text-cream md:text-base">
+                        <p className="label text-cream/40">{social.label}</p>
+                        <p className="truncate text-sm text-cream/85">
                           {social.display}
                         </p>
                       </div>
@@ -258,10 +272,10 @@ export default function Contact() {
                         type="button"
                         onClick={copyEmail}
                         data-cursor
-                        className="label ml-auto inline-flex shrink-0 items-center gap-2 border border-cream/35 px-3 py-2 text-cream transition-colors duration-300 hover:border-cream hover:bg-cream hover:text-ink"
+                        className="label ml-auto inline-flex shrink-0 items-center gap-2 border border-cream/25 px-2.5 py-1.5 text-cream/70 transition-colors duration-300 hover:border-cream hover:bg-cream hover:text-ink"
                         aria-label="Copy email address"
                       >
-                        <CopyIcon className="size-4" />
+                        <CopyIcon className="size-3.5" />
                         Copy
                       </button>
                     </li>
@@ -275,16 +289,16 @@ export default function Contact() {
                       target="_blank"
                       rel="noopener noreferrer"
                       data-cursor
-                      className="group flex items-center gap-4 p-4 transition-colors duration-300 hover:bg-cream/5 md:p-5"
+                      className="group flex items-center gap-4 border-b border-cream/10 py-4 transition-colors duration-300 hover:bg-cream/[0.035]"
                     >
-                      <Icon className="size-5 shrink-0 text-peach" />
+                      <Icon className="size-4 shrink-0 text-peach" />
                       <div className="min-w-0">
-                        <p className="label text-cream/50">{social.label}</p>
-                        <p className="truncate text-sm text-cream md:text-base">
+                        <p className="label text-cream/40">{social.label}</p>
+                        <p className="truncate text-sm text-cream/85">
                           {social.display}
                         </p>
                       </div>
-                      <ArrowUpRight className="ml-auto size-5 shrink-0 text-cream/60 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-peach" />
+                      <ArrowUpRight className="ml-auto size-4 shrink-0 text-cream/30 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-peach" />
                     </a>
                   </li>
                 );

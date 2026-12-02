@@ -19,14 +19,6 @@ export interface Profile {
   stats: { value: number; suffix: string; label: string }[];
 }
 
-export interface Scene {
-  id: string;
-  num: string;
-  name: string;
-  chapter: string;
-  accent: string;
-}
-
 export interface Project {
   id: string;
   num: string;
@@ -129,13 +121,6 @@ export const profile: Profile = {
     { value: 8, suffix: "+", label: "Clients & teams" },
   ],
 };
-
-export const scenes: Scene[] = [
-  { id: "alpine", num: "01", name: "Alpine", chapter: "Origin", accent: "#F2A66B" },
-  { id: "coastal", num: "02", name: "Coastal", chapter: "Craft", accent: "#4FC3B0" },
-  { id: "desert", num: "03", name: "Desert", chapter: "Projects", accent: "#D2552B" },
-  { id: "night-city", num: "04", name: "Night City", chapter: "Next", accent: "#FBEBD0" },
-];
 
 export const navItems: NavItem[] = [
   { label: "About.", href: "#about" },

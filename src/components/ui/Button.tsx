@@ -21,15 +21,15 @@ export default function Button({
   ariaLabel,
 }: ButtonProps) {
   const cls = [
-    "group label springy inline-flex items-center gap-3 border border-cream bg-cream px-6 py-3.5",
-    "text-ink hover:bg-transparent hover:text-cream",
+    "group label inline-flex items-center gap-3 border border-cream bg-cream px-5 py-3 text-ink",
+    "transition-colors duration-300 hover:bg-transparent hover:text-cream",
     className,
   ].join(" ");
 
   const inner = (
     <>
       <span>{children}</span>
-      <ArrowUpRight className="size-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
+      <ArrowUpRight className="size-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
     </>
   );
 
@@ -88,7 +88,7 @@ export function SecondaryLink({
   const inner = (
     <>
       <span>{children}</span>
-      <ArrowRight className="size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1.5" />
+      <ArrowRight className="size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
     </>
   );
 

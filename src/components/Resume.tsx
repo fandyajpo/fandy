@@ -1,20 +1,25 @@
 import Reveal from "@/components/ui/Reveal";
+import SectionHead from "@/components/ui/SectionHead";
 import Skills from "./Skills";
 import Timeline from "./Timeline";
 import Button from "@/components/ui/Button";
-import Veil from "@/components/ui/Veil";
-import { certifications, contact, education, profile } from "@/data/portfolio";
+import {
+  certifications,
+  contact,
+  education,
+  profile,
+} from "@/data/portfolio";
 
 export default function Resume() {
   return (
     <section
       id="resume"
-      className="relative border-t border-cream/10 px-6 py-24 md:px-10 md:py-32"
+      className="relative border-t border-cream/15 px-6 py-20 md:px-10 md:py-28"
     >
-      <div className="mx-auto max-w-[1440px]">
+      <div className="mx-auto max-w-[1080px]">
         {/* print-only header for the downloaded CV */}
         <div className="print-only mb-8 border-b border-black pb-4">
-          <p className="display" style={{ fontSize: 34 }}>
+          <p className="display" style={{ fontSize: 30 }}>
             {profile.fullName} · {profile.role}
           </p>
           <p style={{ fontSize: 13, marginTop: 8 }}>
@@ -24,89 +29,87 @@ export default function Resume() {
         </div>
 
         <div className="no-print">
-          <Reveal>
-            <p className="label text-peach">04 · Resume</p>
-          </Reveal>
+          <SectionHead
+            num="03"
+            crumb="Resume"
+            title="The route so far."
+            note="Every stop, what I carried, and what I shipped."
+          />
 
-          <Reveal delay={0.06}>
-            <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
-              <Veil>
-                <h2
-                  className="display text-cream"
-                  style={{ fontSize: "clamp(44px, 7vw, 110px)" }}
-                >
-                  The route
-                  <br />
-                  so far.
-                </h2>
-              </Veil>
-
-              <div className="flex flex-col items-start gap-3">
-                <p className="label max-w-[260px] text-cream/55">
-                  Every stop, what I carried, what I shipped.
-                </p>
-                <Button
-                  href="/cv.pdf"
-                  download
-                  ariaLabel="Download CV as PDF"
-                >
-                  Download CV
-                </Button>
-              </div>
+          <Reveal delay={0.05}>
+            <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-b border-cream/15 pb-6">
+              <p className="label max-w-[42ch] leading-relaxed text-cream/45">
+                Full record below · one page CV available as a PDF
+              </p>
+              <Button href="/cv.pdf" download ariaLabel="Download CV as PDF">
+                Download CV
+              </Button>
             </div>
           </Reveal>
         </div>
 
         <Timeline />
 
-        <div className="mt-16">
-          <Reveal>
+        <div className="mt-14">
+          <div className="row border-b border-cream/20 pb-3">
             <p className="label text-peach">Education</p>
-          </Reveal>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            {education.map((item) => (
-              <Reveal key={item.school}>
-                <article className="border border-cream/20 p-6 md:p-8">
-                  <p className="label text-cream/50">{item.period}</p>
-                  <h4 className="display mt-3 text-2xl text-cream">
+            <span className="row-fill" />
+            <p className="label text-cream/35">
+              {education.length} entries
+            </p>
+          </div>
+
+          {education.map((item) => (
+            <Reveal key={item.school}>
+              <article className="grid gap-2 border-b border-cream/10 py-5 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10">
+                <p className="label text-cream/50 md:pt-1">{item.period}</p>
+                <div>
+                  <h4 className="display text-xl text-cream md:text-2xl">
                     {item.school}
                   </h4>
                   {item.degree && (
-                    <p className="mt-2 text-sm leading-relaxed text-cream/80 md:text-base">
+                    <p className="mt-1 text-sm leading-relaxed text-cream/70">
                       {item.degree}
                     </p>
                   )}
                   {item.note && (
-                    <p className="label mt-3 text-peach">{item.note}</p>
+                    <p className="label mt-2 text-peach">{item.note}</p>
                   )}
-                </article>
-              </Reveal>
-            ))}
-          </div>
+                </div>
+              </article>
+            </Reveal>
+          ))}
         </div>
 
         <Skills />
 
         {certifications.length > 0 && (
-          <div className="mt-16">
-            <Reveal>
-              <p className="label text-peach">Certifications & awards</p>
-            </Reveal>
-            <div className="mt-8 grid gap-6 md:grid-cols-3">
-              {certifications.map((item) => (
-                <Reveal key={item.title}>
-                  <article className="border border-cream/25 p-6">
-                    <p className="label text-cream/50">{item.year}</p>
-                    <h4 className="display mt-3 text-xl text-cream">
+          <div className="mt-14">
+            <div className="row border-b border-cream/20 pb-3">
+              <p className="label text-peach">Certifications</p>
+              <span className="row-fill" />
+              <p className="label text-cream/35">{certifications.length}</p>
+            </div>
+
+            {certifications.map((item) => (
+              <Reveal key={item.title}>
+                <article className="grid gap-2 border-b border-cream/10 py-4 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10">
+                  <p className="label text-cream/50">{item.year}</p>
+                  <div>
+                    <h4 className="display text-xl text-cream">
                       {item.title}
                     </h4>
-                    <p className="label mt-2 text-peach">{item.issuer}</p>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
+                    <p className="label mt-1 text-cream/45">{item.issuer}</p>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
           </div>
         )}
+
+        <p className="label mt-10 text-cream/30">
+          End of record · {profile.fullName} · {profile.city}, {profile.country}
+        </p>
       </div>
     </section>
   );

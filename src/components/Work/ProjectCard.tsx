@@ -1,7 +1,4 @@
-"use client";
-
 import { ArrowUpRight } from "@/components/ui/Icons";
-import { useTilt } from "@/hooks/useTilt";
 import type { Project } from "@/data/portfolio";
 
 interface ProjectCardProps {
@@ -9,60 +6,37 @@ interface ProjectCardProps {
   index: number;
 }
 
-export default function ProjectCard({ project, index }: ProjectCardProps) {
-  const cardRef = useTilt<HTMLAnchorElement>(6);
-
+export default function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <div
-      className="tilt-scene animate-fade-up"
-      style={{ animationDelay: `${index * 0.05}s` }}
+    <a
+      href={project.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-cursor
+      aria-label={`${project.title}, opens the live site in a new tab`}
+      className="group grid gap-3 border-b border-cream/10 py-6 transition-colors duration-300 hover:bg-cream/[0.035] md:grid-cols-[2.5rem_minmax(0,1.55fr)_minmax(0,1fr)_1rem] md:items-start md:gap-6 md:py-7"
     >
-      <a
-        ref={cardRef}
-        href={project.url}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-cursor
-        className="tilt-card tick-corners group flex h-full min-h-[250px] flex-col justify-between border border-cream/20 p-6 hover:border-cream/70 hover:bg-cream focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-peach"
-        aria-label={`${project.title}, opens live site in a new tab`}
-      >
-        <span className="tilt-shine" aria-hidden="true" />
+      <span className="label text-peach md:pt-1">{project.num}</span>
 
-        <div
-          className="flex items-start justify-between gap-4"
-          style={{ transform: "translateZ(30px)" }}
-        >
-          <span className="label text-peach transition-colors duration-300 group-hover:text-ink">
-            {project.num}
+      <span className="block">
+        <span className="display block text-[22px] leading-tight text-cream md:text-[26px]">
+          {project.title}
+        </span>
+        <span className="mt-1.5 block max-w-[48ch] text-sm leading-relaxed text-cream/60">
+          {project.summary}
+        </span>
+      </span>
+
+      <span className="flex flex-col gap-1.5 md:pt-1">
+        <span className="label text-cream/50">{project.context}</span>
+        {project.stack.length > 0 && (
+          <span className="label normal-case tracking-[0.02em] text-cream/35">
+            {project.stack.join(" · ")}
           </span>
-          <ArrowUpRight className="size-5 shrink-0 text-cream/60 transition-all duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-ink" />
-        </div>
+        )}
+      </span>
 
-        <div className="mt-10" style={{ transform: "translateZ(16px)" }}>
-          <p className="label text-cream/55 transition-colors duration-300 group-hover:text-ink/70">
-            {project.context}
-          </p>
-          <h3 className="display mt-2 text-[26px] leading-[1.05] text-cream transition-colors duration-300 group-hover:text-ink md:text-3xl">
-            {project.title}
-          </h3>
-          <p className="mt-3 text-sm leading-relaxed text-cream/70 transition-colors duration-300 group-hover:text-ink/75">
-            {project.summary}
-          </p>
-
-          {project.stack.length > 0 && (
-            <ul className="mt-4 flex flex-wrap gap-2">
-              {project.stack.map((tag) => (
-                <li
-                  key={tag}
-                  className="label border border-cream/25 px-2.5 py-1 text-cream/60 transition-colors duration-300 group-hover:border-ink/25 group-hover:text-ink/70"
-                >
-                  {tag}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </a>
-    </div>
+      <ArrowUpRight className="size-4 shrink-0 text-cream/30 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-peach md:mt-1" />
+    </a>
   );
 }

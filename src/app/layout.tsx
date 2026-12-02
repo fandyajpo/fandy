@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import Cursor from "@/components/ui/Cursor";
 import Toast from "@/components/ui/Toast";
+import Controller from "@/components/Controller";
+import SessionGuard from "@/components/SessionGuard";
 import { profile, site } from "@/data/portfolio";
 import "./globals.css";
 
@@ -34,26 +35,22 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#060A12",
-  colorScheme: "dark",
+  themeColor: "#f1ece0",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className="antialiased">
       <body>
-        <div className="ambient" aria-hidden="true" />
-        <div className="grid-field" aria-hidden="true" />
-
         <a href="#main" className="skip-link">
           Skip to content
         </a>
 
         {children}
 
-        <div className="grain" aria-hidden="true" />
-        <div className="frame" aria-hidden="true" />
-        <Cursor />
+        <Controller />
+        <SessionGuard />
         <Toast />
       </body>
     </html>

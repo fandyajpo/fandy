@@ -4,6 +4,8 @@ import { useEffect, useRef } from "react";
 import { ArrowUpRight, CloseIcon } from "@/components/ui/Icons";
 import { contact, navItems, profile } from "@/data/portfolio";
 
+const notes = ["Origin", "Selected work", "Record", "Correspondence"];
+
 interface MenuOverlayProps {
   open: boolean;
   onClose: () => void;
@@ -35,70 +37,92 @@ export default function MenuOverlay({ open, onClose }: MenuOverlayProps) {
       id="menu"
       role="dialog"
       aria-modal="true"
-      aria-label="Site menu"
+      aria-label="Site index"
       aria-hidden={!open}
-      className={`fixed inset-0 z-50 bg-ocean transition-all duration-500 ${
-        open
-          ? "visible opacity-100"
-          : "invisible opacity-0"
+      className={`fixed inset-0 z-50 bg-ocean transition-opacity duration-300 ${
+        open ? "visible opacity-100" : "invisible opacity-0"
       }`}
     >
-      <div className="flex h-full flex-col px-6 py-5 md:px-10 md:py-8">
-        <div className="flex items-center justify-between">
-          <span className="display text-[26px] text-cream md:text-3xl">
-            {profile.wordmark}
+      <div className="flex h-full flex-col px-6 py-6 md:px-10 md:py-8">
+        <div className="mx-auto flex w-full max-w-[1080px] items-center justify-between">
+          <span className="display text-lg text-cream md:text-xl">
+            {profile.fullName}
+            <span className="text-peach">.</span>
           </span>
           <button
             ref={closeRef}
             type="button"
-            aria-label="Close menu"
+            aria-label="Close index"
             onClick={onClose}
-            className="grid size-11 place-items-center border border-cream/35 text-cream transition-colors duration-300 hover:border-cream hover:bg-cream hover:text-ink"
+            className="label inline-flex items-center gap-2 border border-cream/20 px-3 py-2 text-cream/70 transition-colors duration-300 hover:border-cream hover:bg-cream hover:text-ink"
           >
-            <CloseIcon className="size-5" />
+            <CloseIcon className="size-4" />
+            Close
           </button>
         </div>
 
-        <nav
-          aria-label="Menu"
-          className="flex flex-1 flex-col justify-center gap-1 md:gap-3"
-        >
-          {navItems.map((item, i) => (
-            <a
-              key={item.href}
-              href={item.href}
-              onClick={onClose}
-              tabIndex={open ? 0 : -1}
-              className={`display group flex items-center gap-5 text-cream transition-all duration-500 md:gap-8 ${
-                open ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
-              }`}
-              style={{
-                transitionDelay: open ? `${0.1 + i * 0.08}s` : "0s",
-                fontSize: "clamp(44px, 9vw, 104px)",
-              }}
-            >
-              <span className="label text-peach/70">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="transition-transform duration-300 group-hover:translate-x-3">
-                {item.label}
-              </span>
-              <ArrowUpRight className="ml-auto size-8 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-            </a>
-          ))}
-        </nav>
+        <div className="mx-auto flex w-full max-w-[1080px] flex-1 flex-col justify-center">
+          <p className="label text-cream/35">Index</p>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-cream/20 pt-5">
+          <nav aria-label="Index" className="mt-5 border-t border-cream/20">
+            {navItems.map((item, i) => (
+              <a
+                key={item.href}
+                href={item.href}
+                onClick={onClose}
+                tabIndex={open ? 0 : -1}
+                data-cursor
+                className={`group row border-b border-cream/10 py-5 transition-all duration-500 ${
+                  open
+                    ? "translate-y-0 opacity-100"
+                    : "translate-y-4 opacity-0"
+                }`}
+                style={{ transitionDelay: open ? `${0.08 + i * 0.06}s` : "0s" }}
+              >
+                <span className="label w-8 text-peach">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span
+                  className="display text-cream transition-transform duration-300 group-hover:translate-x-1"
+                  style={{ fontSize: "clamp(34px, 6vw, 64px)" }}
+                >
+                  {item.label}
+                </span>
+                <span className="row-fill" />
+                <span className="label hidden text-cream/35 transition-colors duration-300 group-hover:text-peach sm:inline">
+                  {notes[i]}
+                </span>
+                <ArrowUpRight className="ml-3 size-5 shrink-0 text-cream/25 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-peach" />
+              </a>
+            ))}
+          </nav>
+        </div>
+
+        <div className="mx-auto flex w-full max-w-[1080px] flex-wrap items-center justify-between gap-4 border-t border-cream/20 pt-5">
           <a
             href={`mailto:${contact.email}`}
             tabIndex={open ? 0 : -1}
-            className="label text-cream/75 transition-colors hover:text-cream"
+            className="label text-cream/60 transition-colors hover:text-peach"
           >
             {contact.email}
           </a>
-          <span className="label text-cream/50">
+          <span className="label text-cream/35">
             {profile.city}, {profile.country}
           </span>
+        </div>
+
+        <div className="mx-auto w-full max-w-[1080px]">
+          <button
+            type="button"
+            onClick={onClose}
+            tabIndex={open ? 0 : -1}
+            data-cursor
+            className="label mt-5 inline-flex w-fit items-center gap-3 border border-cream/25 px-4 py-2.5 text-cream/60 transition-colors duration-300 hover:border-cream hover:bg-cream hover:text-ink"
+          >
+            <CloseIcon className="size-3.5" />
+            Exit index
+            <span className="text-cream/30">Esc</span>
+          </button>
         </div>
       </div>
     </div>

@@ -3,26 +3,23 @@ import { skillGroups } from "@/data/portfolio";
 
 export default function Skills() {
   return (
-    <div className="mt-16">
-      <Reveal>
+    <div className="mt-14">
+      <div className="row border-b border-cream/20 pb-3">
         <p className="label text-peach">Core skills</p>
-      </Reveal>
+        <span className="row-fill" />
+        <p className="label text-cream/35">
+          {skillGroups.length} groups
+        </p>
+      </div>
 
-      <div className="mt-8 grid gap-8 md:grid-cols-2">
+      <div>
         {skillGroups.map((group, index) => (
-          <Reveal key={group.title} delay={index * 0.05}>
-            <div className="border border-cream/20 p-6 md:p-8">
-              <h4 className="display text-2xl text-cream">{group.title}</h4>
-              <ul className="mt-5 flex flex-wrap gap-2.5">
-                {group.skills.map((skill) => (
-                  <li
-                    key={skill}
-                    className="label springy border border-cream/25 px-3 py-1.5 text-cream/75 hover:border-cream hover:bg-cream hover:text-ink"
-                  >
-                    {skill}
-                  </li>
-                ))}
-              </ul>
+          <Reveal key={group.title} delay={index * 0.03}>
+            <div className="grid gap-2 border-b border-cream/10 py-4 md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8">
+              <h4 className="label text-cream/45">{group.title}</h4>
+              <p className="text-sm leading-relaxed text-cream/80">
+                {group.skills.join(" · ")}
+              </p>
             </div>
           </Reveal>
         ))}

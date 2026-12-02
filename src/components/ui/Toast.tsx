@@ -42,9 +42,9 @@ export default function Toast() {
       {items.map((item) => (
         <div
           key={item.id}
-          className="toast-item flex items-center gap-2 border border-cream bg-cream px-5 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-ink shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
+          className="toast-item label flex items-center gap-2 border border-cream/20 bg-ocean px-4 py-2.5 text-cream shadow-[0_12px_30px_rgba(28,27,24,0.16)]"
         >
-          <CheckIcon className="size-4 text-rust" />
+          <CheckIcon className="size-4 text-green" />
           {item.message}
         </div>
       ))}

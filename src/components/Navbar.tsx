@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import MenuOverlay from "./MenuOverlay";
-import Button from "@/components/ui/Button";
 import { MenuIcon } from "@/components/ui/Icons";
 import { navItems, profile } from "@/data/portfolio";
 
@@ -13,10 +12,17 @@ export default function Navbar() {
   const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 16);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // The floating controller opens this same menu.
+  useEffect(() => {
+    const onOpenMenu = () => setOpen(true);
+    window.addEventListener("open-menu", onOpenMenu);
+    return () => window.removeEventListener("open-menu", onOpenMenu);
   }, []);
 
   // A hairline that fills as the page is read, drawn without re-rendering.
@@ -74,19 +80,20 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
+        className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
           scrolled
-            ? "border-b border-cream/15 bg-ocean/85 backdrop-blur-md"
+            ? "border-b border-cream/15 bg-ocean/95 backdrop-blur-sm"
             : "border-b border-transparent bg-transparent"
         }`}
       >
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-5 py-3.5 md:px-8 md:py-4">
+        <div className="mx-auto flex max-w-[1080px] items-center justify-between gap-4 px-6 py-4 md:px-10">
           <a
             href="#top"
-            className="display text-[26px] text-cream transition-opacity hover:opacity-75 md:text-3xl"
+            className="display text-lg text-cream transition-opacity hover:opacity-70 md:text-xl"
             aria-label={`${profile.fullName}, home`}
           >
-            {profile.wordmark}
+            {profile.fullName}
+            <span className="text-peach">.</span>
           </a>
 
           <nav
@@ -98,10 +105,10 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 aria-current={active === item.href ? "true" : undefined}
-                className={`label transition-colors duration-300 ${
+                className={`label border-b pb-1 transition-colors duration-300 ${
                   active === item.href
-                    ? "text-peach"
-                    : "text-cream/75 hover:text-cream"
+                    ? "border-peach text-peach"
+                    : "border-transparent text-cream/60 hover:text-cream"
                 }`}
               >
                 {item.label}
@@ -109,22 +116,24 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-3">
-            <Button
+          <div className="flex items-center gap-5">
+            <a
               href="#contact"
-              className="hidden px-5 py-2.5 text-[11px] md:inline-flex"
+              className="label hidden border-b border-cream/40 pb-0.5 text-cream/70 transition-colors duration-300 hover:border-peach hover:text-peach md:inline-flex"
             >
               Let&apos;s talk
-            </Button>
+            </a>
             <button
               type="button"
-              aria-label="Open menu"
+              aria-label="Open index"
               aria-expanded={open}
               aria-controls="menu"
               onClick={() => setOpen(true)}
-              className="grid size-11 place-items-center border border-cream/35 text-cream transition-colors duration-300 hover:border-cream hover:bg-cream hover:text-ink"
+              data-cursor
+              className="label inline-flex items-center gap-2 border border-cream/20 px-3 py-2 text-cream/70 transition-colors duration-300 hover:border-cream hover:bg-cream hover:text-ink"
             >
-              <MenuIcon className="size-5" />
+              <MenuIcon className="size-4" />
+              Index
             </button>
           </div>
         </div>
