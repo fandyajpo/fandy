@@ -7,18 +7,22 @@ import { useInView } from "@/hooks/useInView";
 import { profile } from "@/data/portfolio";
 import type { Profile } from "@/data/portfolio";
 
+const statTones = ["text-forest", "text-indigo", "text-mustard"];
+
 function Stat({
   stat,
   active,
+  tone,
 }: {
   stat: Profile["stats"][number];
   active: boolean;
+  tone: string;
 }) {
   const value = useCountUp(stat.value, active);
 
   return (
     <div className="row border-b border-cream/10 py-4 last:border-0">
-      <span className="label text-peach">
+      <span className={`label ${tone}`}>
         {value}
         {stat.suffix}
       </span>
@@ -40,8 +44,9 @@ export default function About() {
         <SectionHead
           num="01"
           crumb="About"
-          title="A story in interfaces."
-          note="Five years of frontend work, a handful of clients, and one coastline I keep coming back to."
+          title="About me."
+          note="Frontend developer in Denpasar, Bali. Five years shipping production web."
+          accent="text-forest"
         />
 
         <div className="mt-12 grid gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-16">
@@ -59,19 +64,17 @@ export default function About() {
             </Reveal>
 
             <Reveal delay={0.08}>
-              <blockquote className="mt-10 border-l-2 border-peach/50 pl-6">
+              <blockquote className="mt-10 border-l-2 border-forest/50 pl-6">
                 <p className="serif-italic text-xl leading-[1.5] text-cream/85 md:text-2xl">
                   {profile.bio[2]}
                 </p>
-                <footer className="label mt-4 text-cream/40">
-                  A note from the file
-                </footer>
+                <footer className="label mt-4 text-cream/40">Note</footer>
               </blockquote>
             </Reveal>
 
             <Reveal delay={0.1}>
               <div className="mt-10 border-t border-cream/15 pt-6">
-                <p className="label text-peach">Work style</p>
+                <p className="label text-forest">Work style</p>
                 <p className="mt-3 max-w-[58ch] text-sm leading-[1.85] text-cream/75 md:text-base">
                   {profile.workStyle}
                 </p>
@@ -92,8 +95,13 @@ export default function About() {
                 </div>
 
                 <div className="mt-3">
-                  {profile.stats.map((stat) => (
-                    <Stat key={stat.label} stat={stat} active={statsInView} />
+                  {profile.stats.map((stat, i) => (
+                    <Stat
+                      key={stat.label}
+                      stat={stat}
+                      active={statsInView}
+                      tone={statTones[i] ?? "text-forest"}
+                    />
                   ))}
                 </div>
               </div>

@@ -3,13 +3,22 @@
 @theme {
   --color-ocean: #f1ece0;
   --color-ocean-deep: #e7e0d0;
+  --color-sand: #ded3bd;
   --color-cream: #1c1b18;
-  --color-peach: #a6412d;
-  --color-rust: #8a2f22;
-  --color-green: #2c5f4f;
-  --color-lime: #2c5f4f;
-  --color-blue: #2b4a7d;
   --color-ink: #f1ece0;
+
+  --color-terracotta: #b4452f;
+  --color-clay: #bf7148;
+  --color-mustard: #ab7c22;
+  --color-forest: #2f5a49;
+  --color-indigo: #2f4b7c;
+  --color-plum: #6b4258;
+
+  --color-peach: #b4452f;
+  --color-rust: #8a2f22;
+  --color-green: #2f5a49;
+  --color-lime: #ab7c22;
+  --color-blue: #2f4b7c;
 
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica,
     Arial, sans-serif;
@@ -24,7 +33,12 @@
   --paper-deep: #e7e0d0;
   --ink: #1c1b18;
   --rule: rgba(28, 27, 24, 0.16);
-  --stamp: #a6412d;
+  --stamp: #b4452f;
+  --mustard: #ab7c22;
+  --forest: #2f5a49;
+  --indigo: #2f4b7c;
+  --plum: #6b4258;
+  --clay: #bf7148;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -136,6 +150,19 @@ section[id] {
   min-width: 1rem;
   align-self: center;
   border-bottom: 1px dotted var(--rule);
+}
+
+/* ---- Palette bar: the five inks, used once per page ---- */
+.palette-bar {
+  height: 6px;
+  background: linear-gradient(
+    to right,
+    var(--stamp) 0 20%,
+    var(--mustard) 20% 40%,
+    var(--forest) 40% 60%,
+    var(--indigo) 60% 80%,
+    var(--plum) 80% 100%
+  );
 }
 
 /* ---- Rubber stamp ---- */

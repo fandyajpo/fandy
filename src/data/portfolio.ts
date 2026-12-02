@@ -117,7 +117,7 @@ export const profile: Profile = {
   ],
   stats: [
     { value: 5, suffix: "+", label: "Years of experience" },
-    { value: 16, suffix: "+", label: "Projects shipped" },
+    { value: 18, suffix: "+", label: "Projects shipped" },
     { value: 8, suffix: "+", label: "Clients & teams" },
   ],
 };
@@ -289,6 +289,26 @@ export const projects: Project[] = [
     summary: "Email infrastructure in Rust: a native SMTP engine with a typed SDK for Node, Bun, and Deno.",
     stack: ["Rust", "Node-API", "TypeScript"],
     url: "https://sendust-docs.vercel.app/",
+  },
+  {
+    id: "petalbit",
+    num: "17",
+    title: "Petalbit",
+    category: "Personal",
+    context: "Personal project",
+    summary: "Pixel bouquets: pick up to seven stems, add a note, and send it with one link for seven days.",
+    stack: ["Next.js", "Vercel"],
+    url: "https://petalbit.vercel.app/",
+  },
+  {
+    id: "derek-bali",
+    num: "18",
+    title: "Derek Bali",
+    category: "Freelance",
+    context: "Freelance",
+    summary: "Towing and roadside assistance from Bali: six services, with routes and costs confirmed over WhatsApp.",
+    stack: ["Next.js", "Vercel"],
+    url: "https://derek-bali.vercel.app/",
   },
 ];
 

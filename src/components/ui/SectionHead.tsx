@@ -6,6 +6,7 @@ interface SectionHeadProps {
   crumb: string;
   title: string;
   note?: string;
+  accent?: string;
 }
 
 export default function SectionHead({
@@ -13,14 +14,15 @@ export default function SectionHead({
   crumb,
   title,
   note,
+  accent = "text-terracotta",
 }: SectionHeadProps) {
   return (
     <div className="border-b border-cream/15 pb-6">
       <Reveal>
         <div className="row">
-          <span className="label text-peach">Chapter {num}</span>
+          <span className={`label ${accent}`}>{num}</span>
           <span className="row-fill" />
-          <span className="label text-cream/45">{crumb}</span>
+          <span className="label text-cream/40">{crumb}</span>
         </div>
       </Reveal>
 
@@ -28,7 +30,7 @@ export default function SectionHead({
         <Veil>
           <h2
             className="display mt-5 text-cream"
-            style={{ fontSize: "clamp(38px, 6vw, 84px)" }}
+            style={{ fontSize: "clamp(36px, 5.6vw, 76px)" }}
           >
             {title}
           </h2>
@@ -37,7 +39,7 @@ export default function SectionHead({
 
       {note && (
         <Reveal delay={0.1}>
-          <p className="serif-italic mt-3 max-w-[52ch] text-lg text-cream/60">
+          <p className="serif-italic mt-3 max-w-[54ch] text-lg text-cream/60">
             {note}
           </p>
         </Reveal>

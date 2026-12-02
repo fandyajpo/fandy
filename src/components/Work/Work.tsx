@@ -14,6 +14,13 @@ const filters: ("All" | Category)[] = [
   "Personal",
 ];
 
+const activeTone: Record<"All" | Category, string> = {
+  All: "border-cream text-cream",
+  Company: "border-indigo text-indigo",
+  Freelance: "border-terracotta text-terracotta",
+  Personal: "border-forest text-forest",
+};
+
 function countOf(filter: "All" | Category) {
   if (filter === "All") return projects.length;
   return projects.filter((project) => project.category === filter).length;
@@ -34,8 +41,9 @@ export default function Work() {
         <SectionHead
           num="02"
           crumb="Work"
-          title="Things I've shipped."
-          note="Sixteen live sites, kept in one drawer. Open any line to visit it."
+          title="Selected work."
+          note="Eighteen live projects. Open any row to visit the site."
+          accent="text-terracotta"
         />
 
         <Reveal delay={0.05}>
@@ -53,7 +61,7 @@ export default function Work() {
                 data-cursor
                 className={`label border-b pb-1 transition-colors duration-300 ${
                   filter === item
-                    ? "border-peach text-peach"
+                    ? activeTone[item]
                     : "border-transparent text-cream/50 hover:border-cream/30 hover:text-cream"
                 }`}
               >

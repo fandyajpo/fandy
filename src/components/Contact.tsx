@@ -105,8 +105,9 @@ export default function Contact() {
         <SectionHead
           num="04"
           crumb="Contact"
-          title="Correspondence."
-          note="A short note is enough to start. I usually reply within a day."
+          title="Contact."
+          note="Email or the form below. I usually reply within a day."
+          accent="text-plum"
         />
 
         <div className="mt-12 grid gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
@@ -207,14 +208,14 @@ export default function Contact() {
               </div>
 
               <div className="mt-8 flex flex-wrap items-center gap-5">
-                <button
-                  type="submit"
-                  data-cursor
-                  className="group label inline-flex items-center gap-3 border border-cream bg-cream px-5 py-3 text-ink transition-colors duration-300 hover:bg-transparent hover:text-cream"
-                >
-                  Send the note
-                  <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </button>
+                  <button
+                    type="submit"
+                    data-cursor
+                    className="group label inline-flex items-center gap-3 border border-plum bg-plum px-5 py-3 text-ink transition-colors duration-300 hover:bg-transparent hover:text-plum"
+                  >
+                    Send the note
+                    <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  </button>
 
                 {status === "success" && (
                   <p className="label text-green" role="status">
@@ -234,13 +235,13 @@ export default function Contact() {
           <Reveal delay={0.1}>
             <div className="border border-cream/15 p-6 md:p-7">
               <div className="row border-b border-cream/15 pb-3">
-                <span className="label text-cream/45">Local time</span>
+                <span className="label text-plum">Local time</span>
                 <span className="row-fill" />
                 <span className="label text-cream/35">{profile.city}</span>
               </div>
 
               <p
-                className="display mt-4 tabular-nums text-cream"
+                className="display mt-4 tabular-nums text-plum"
                 style={{ fontSize: "clamp(34px, 5vw, 52px)" }}
               >
                 {time || "--:--:--"}
@@ -261,7 +262,7 @@ export default function Contact() {
                       key={social.label}
                       className="flex items-center gap-4 border-b border-cream/10 py-4"
                     >
-                      <Icon className="size-4 shrink-0 text-peach" />
+                      <Icon className="size-4 shrink-0 text-plum" />
                       <div className="min-w-0">
                         <p className="label text-cream/40">{social.label}</p>
                         <p className="truncate text-sm text-cream/85">
@@ -291,7 +292,7 @@ export default function Contact() {
                       data-cursor
                       className="group flex items-center gap-4 border-b border-cream/10 py-4 transition-colors duration-300 hover:bg-cream/[0.035]"
                     >
-                      <Icon className="size-4 shrink-0 text-peach" />
+                      <Icon className="size-4 shrink-0 text-plum" />
                       <div className="min-w-0">
                         <p className="label text-cream/40">{social.label}</p>
                         <p className="truncate text-sm text-cream/85">

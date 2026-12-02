@@ -5,7 +5,7 @@ export default function Timeline() {
   return (
     <div className="mt-10">
       <div className="row border-b border-cream/20 pb-3">
-        <p className="label text-peach">Experience</p>
+        <p className="label text-indigo">Experience</p>
         <span className="row-fill" />
         <p className="label text-cream/35">{experience.length} entries</p>
       </div>
@@ -14,7 +14,7 @@ export default function Timeline() {
         <Reveal key={`${job.company}-${job.period}`} delay={index * 0.04}>
           <article className="grid gap-4 border-b border-cream/10 py-8 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10">
             <div className="md:pt-1">
-              <p className="label text-cream/55">{job.period}</p>
+              <p className="label text-indigo">{job.period}</p>
               <p className="label mt-2 text-cream/35">{job.location}</p>
             </div>
 
@@ -22,7 +22,7 @@ export default function Timeline() {
               <h3 className="display text-2xl text-cream md:text-3xl">
                 {job.role}
               </h3>
-              <p className="serif-italic mt-1 text-lg text-cream/60">
+              <p className="serif-italic mt-1 text-lg text-forest">
                 {job.company}
               </p>
 
@@ -32,7 +32,7 @@ export default function Timeline() {
                     key={bullet}
                     className="flex items-start gap-3 text-sm leading-relaxed text-cream/75 md:text-[15px]"
                   >
-                    <span aria-hidden="true" className="text-peach">
+                    <span aria-hidden="true" className="text-mustard">
                       —
                     </span>
                     {bullet}

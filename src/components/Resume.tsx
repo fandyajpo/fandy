@@ -32,8 +32,9 @@ export default function Resume() {
           <SectionHead
             num="03"
             crumb="Resume"
-            title="The route so far."
-            note="Every stop, what I carried, and what I shipped."
+            title="Experience."
+            note="Where I've worked, what I studied, and what I use."
+            accent="text-indigo"
           />
 
           <Reveal delay={0.05}>

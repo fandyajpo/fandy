@@ -5,6 +5,7 @@ import { ArrowUpRight, CloseIcon } from "@/components/ui/Icons";
 import { contact, navItems, profile } from "@/data/portfolio";
 
 const notes = ["Origin", "Selected work", "Record", "Correspondence"];
+const tones = ["text-forest", "text-terracotta", "text-indigo", "text-plum"];
 
 interface MenuOverlayProps {
   open: boolean;
@@ -47,7 +48,7 @@ export default function MenuOverlay({ open, onClose }: MenuOverlayProps) {
         <div className="mx-auto flex w-full max-w-[1080px] items-center justify-between">
           <span className="display text-lg text-cream md:text-xl">
             {profile.fullName}
-            <span className="text-peach">.</span>
+            <span className="text-terracotta">.</span>
           </span>
           <button
             ref={closeRef}
@@ -79,7 +80,7 @@ export default function MenuOverlay({ open, onClose }: MenuOverlayProps) {
                 }`}
                 style={{ transitionDelay: open ? `${0.08 + i * 0.06}s` : "0s" }}
               >
-                <span className="label w-8 text-peach">
+                <span className={`label w-8 ${tones[i] ?? "text-terracotta"}`}>
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span
@@ -89,10 +90,10 @@ export default function MenuOverlay({ open, onClose }: MenuOverlayProps) {
                   {item.label}
                 </span>
                 <span className="row-fill" />
-                <span className="label hidden text-cream/35 transition-colors duration-300 group-hover:text-peach sm:inline">
+                <span className="label hidden text-cream/35 transition-colors duration-300 group-hover:text-terracotta sm:inline">
                   {notes[i]}
                 </span>
-                <ArrowUpRight className="ml-3 size-5 shrink-0 text-cream/25 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-peach" />
+                <ArrowUpRight className="ml-3 size-5 shrink-0 text-cream/25 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-terracotta" />
               </a>
             ))}
           </nav>
@@ -102,7 +103,7 @@ export default function MenuOverlay({ open, onClose }: MenuOverlayProps) {
           <a
             href={`mailto:${contact.email}`}
             tabIndex={open ? 0 : -1}
-            className="label text-cream/60 transition-colors hover:text-peach"
+            className="label text-cream/60 transition-colors hover:text-terracotta"
           >
             {contact.email}
           </a>

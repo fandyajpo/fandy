@@ -1,5 +1,17 @@
 import { ArrowUpRight } from "@/components/ui/Icons";
-import type { Project } from "@/data/portfolio";
+import type { Category, Project } from "@/data/portfolio";
+
+const tone: Record<Category, string> = {
+  Company: "text-indigo",
+  Freelance: "text-terracotta",
+  Personal: "text-forest",
+};
+
+const dot: Record<Category, string> = {
+  Company: "bg-indigo",
+  Freelance: "bg-terracotta",
+  Personal: "bg-forest",
+};
 
 interface ProjectCardProps {
   project: Project;
@@ -14,9 +26,12 @@ export default function ProjectCard({ project }: ProjectCardProps) {
       rel="noopener noreferrer"
       data-cursor
       aria-label={`${project.title}, opens the live site in a new tab`}
-      className="group grid gap-3 border-b border-cream/10 py-6 transition-colors duration-300 hover:bg-cream/[0.035] md:grid-cols-[2.5rem_minmax(0,1.55fr)_minmax(0,1fr)_1rem] md:items-start md:gap-6 md:py-7"
+      className="group grid gap-3 border-b border-cream/10 py-6 transition-colors duration-300 hover:bg-cream/[0.035] md:grid-cols-[3.2rem_minmax(0,1.55fr)_minmax(0,1fr)_1rem] md:items-start md:gap-6 md:py-7"
     >
-      <span className="label text-peach md:pt-1">{project.num}</span>
+      <span className="flex items-center gap-2 md:pt-1">
+        <span className={`size-1.5 ${dot[project.category]}`} aria-hidden="true" />
+        <span className={`label ${tone[project.category]}`}>{project.num}</span>
+      </span>
 
       <span className="block">
         <span className="display block text-[22px] leading-tight text-cream md:text-[26px]">

@@ -93,7 +93,7 @@ export default function Navbar() {
             aria-label={`${profile.fullName}, home`}
           >
             {profile.fullName}
-            <span className="text-peach">.</span>
+            <span className="text-terracotta">.</span>
           </a>
 
           <nav
@@ -107,7 +107,7 @@ export default function Navbar() {
                 aria-current={active === item.href ? "true" : undefined}
                 className={`label border-b pb-1 transition-colors duration-300 ${
                   active === item.href
-                    ? "border-peach text-peach"
+                    ? "border-terracotta text-terracotta"
                     : "border-transparent text-cream/60 hover:text-cream"
                 }`}
               >
@@ -119,7 +119,7 @@ export default function Navbar() {
           <div className="flex items-center gap-5">
             <a
               href="#contact"
-              className="label hidden border-b border-cream/40 pb-0.5 text-cream/70 transition-colors duration-300 hover:border-peach hover:text-peach md:inline-flex"
+              className="label hidden border-b border-cream/40 pb-0.5 text-cream/70 transition-colors duration-300 hover:border-terracotta hover:text-terracotta md:inline-flex"
             >
               Let&apos;s talk
             </a>
