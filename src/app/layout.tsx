@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import Toast from "@/components/ui/Toast";
+import InkSpill from "@/components/ui/InkSpill";
 import Controller from "@/components/Controller";
 import SessionGuard from "@/components/SessionGuard";
 import { profile, site } from "@/data/portfolio";
@@ -43,6 +44,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className="antialiased">
       <body>
+        <InkSpill />
+
         <a href="#main" className="skip-link">
           Skip to content
         </a>

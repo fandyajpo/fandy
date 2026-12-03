@@ -80,10 +80,8 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-40 transition-colors duration-300 ${
-          scrolled
-            ? "border-b border-cream/15 bg-ocean/95 backdrop-blur-sm"
-            : "border-b border-transparent bg-transparent"
+        className={`fixed inset-x-0 top-0 z-40 border-b bg-ocean transition-colors duration-300 ${
+          scrolled ? "border-cream/15" : "border-cream/10"
         }`}
       >
         <div className="mx-auto flex max-w-[1080px] items-center justify-between gap-4 px-6 py-4 md:px-10">

@@ -13,24 +13,12 @@ export default function Hero() {
   return (
     <section
       id="top"
-      className="relative px-6 pb-16 pt-24 md:px-10 md:pb-20 md:pt-32"
+      className="relative px-6 pb-16 pt-36 md:px-10 md:pb-20 md:pt-44"
     >
       <div className="mx-auto max-w-[1080px]">
-        <div className="palette-bar" aria-hidden="true" />
-
-        <div className="row mt-6 border-b border-cream/15 pb-4">
-          <span className="label text-cream/55">
-            {profile.fullName} · Portfolio
-          </span>
-          <span className="row-fill" />
-          <span className="label text-cream/40">
-            {profile.city}, {profile.country}
-          </span>
-        </div>
-
         <Reveal>
           <h1
-            className="display mt-12 text-cream"
+            className="display text-cream"
             style={{ fontSize: "clamp(48px, 8.6vw, 124px)" }}
           >
             {profile.fullName}
@@ -42,6 +30,16 @@ export default function Hero() {
           <p className="serif-italic mt-4 text-xl text-forest md:text-2xl">
             Frontend developer, five years shipping web products.
           </p>
+        </Reveal>
+
+        <Reveal delay={0.08}>
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <span className="stamp label text-mustard">Open to work</span>
+            <span className="label text-cream/40">{profile.coordinates}</span>
+            <span className="label text-cream/40">
+              {time || "--:--"} · {profile.city}
+            </span>
+          </div>
         </Reveal>
 
         <div className="mt-10 grid gap-10 md:grid-cols-[1.2fr_0.8fr] md:gap-14">
@@ -56,11 +54,6 @@ export default function Hero() {
                 Download CV
               </SecondaryLink>
             </div>
-
-            <p className="label mt-8 text-cream/40">
-              <span className="text-mustard">Open to work</span> ·{" "}
-              {time || "--:--"} in {profile.city}
-            </p>
           </Reveal>
 
           <Reveal delay={0.12}>
